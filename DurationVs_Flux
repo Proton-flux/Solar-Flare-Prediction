@@ -1,0 +1,10 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("SFN.csv")
+plt.scatter(df["tlength"], df["peak_flux_new"], c=df["fclass2"])
+plt.title("Flare Duration vs Peak Flux")
+plt.xlabel("tlength")
+plt.ylabel("peak_flux_new")
+plt.tight_layout()
+plt.show()
