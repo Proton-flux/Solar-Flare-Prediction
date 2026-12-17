@@ -1,0 +1,32 @@
+import pandas as pd
+from sklearn import metrics
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+# Load the dataset
+solar = pd.read_csv("SFN.csv")
+
+# Select features and target
+X = solar[["tlength", "peak_flux_new"]]
+y = solar["fclass2"]
+
+# Split the dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=1
+)
+
+# Train KNN classifier
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train, y_train)
+
+# Predict on test set and calculate accuracy
+y_pred = knn.predict(X_test)
+accuracy = metrics.accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+# Sample predictions (2 features matching tlength and peak_flux_new)
+sample = pd.DataFrame([[5, 5], [2, 4]], columns=["tlength", "peak_flux_new"])
+preds = knn.predict(sample)
+
+for p in preds:
+    print("Predicted Solar flare class:", p)
