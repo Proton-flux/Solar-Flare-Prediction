@@ -1,0 +1,9 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("SFN.csv")
+plt.plot(df["tlength"].head(200))
+plt.title("Flare Duration (First 200 Rows)")
+plt.xlabel("Row Index")
+plt.ylabel("tlength")
+plt.show()
